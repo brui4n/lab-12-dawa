@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Link from "next/link";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -24,10 +25,33 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="es"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col bg-slate-950 text-slate-100 font-sans">
+        <header className="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-slate-950/70 backdrop-blur-md">
+          <div className="mx-auto flex max-w-7xl h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
+            <div className="flex items-center gap-8">
+              <Link href="/" className="flex items-center gap-2 font-black text-xl tracking-wider bg-gradient-to-r from-violet-400 via-fuchsia-400 to-indigo-400 bg-clip-text text-transparent">
+                📚 LIBRA
+              </Link>
+              <nav className="flex gap-6 text-sm font-semibold text-slate-400">
+                <Link href="/" className="hover:text-white transition-colors">Autores</Link>
+                <Link href="/books" className="hover:text-white transition-colors">Libros</Link>
+              </nav>
+            </div>
+            <div className="flex gap-4">
+              <Link href="/books" className="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-4  h-9 text-xs font-bold text-white shadow-lg shadow-indigo-500/20 hover:brightness-110 active:scale-95 transition-all">
+                Explorar Libros
+              </Link>
+            </div>
+          </div>
+        </header>
+        <main className="flex-1 flex flex-col w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">{children}</main>
+        <footer className="border-t border-slate-900 py-6 text-center text-xs text-slate-600 bg-slate-950">
+          <p>© 2026 LIBRA — Sistema de Gestión de Biblioteca. Creado con Next.js & Prisma.</p>
+        </footer>
+      </body>
     </html>
   );
 }
